@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Curriculum vitae of Isaac Costantino, Cloud and Systems Engineer">
+  <title>Isaac Costantino</title>
+  <style>
+    :root { --ink: #1b2733; --soft: #5a6572; --line: #d8dde3; --navy: #14304a; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { background: #e7eaee; }
+    body {
+      position: relative; display: grid; grid-template-columns: 17rem 1fr;
+      max-width: 60rem; margin: 2rem auto; background: #fff;
+      font: 15px/1.6 system-ui, sans-serif; color: var(--ink);
+    }
+    body:has(#lang:checked) [lang=en],
+    body:not(:has(#lang:checked)) [lang=es] { display: none; }
+
+    #lang {
+      appearance: none; position: absolute; top: 1.5rem; right: 2rem; padding: .1rem .7rem;
+      border: 1px solid; border-radius: 3px; font: 600 .8rem system-ui; color: var(--navy); cursor: pointer;
+    }
+    #lang::before { content: "ES"; }
+    #lang:checked::before { content: "ENG"; }
+
+    aside { display: flex; flex-direction: column; padding: 2.5rem 2rem; background: var(--navy); color: #e8edf2; }
+    aside .visits { margin-top: auto; padding-top: 2rem; font-size: .8rem; opacity: .6; }
+    aside article + article { margin-top: .8rem; }
+    aside h3 { font-size: .95rem; line-height: 1.35; }
+    aside .meta { font-size: .85rem; color: #e8edf2; opacity: .7; }
+    main { padding: 2.5rem 3rem; }
+    img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 50%; background: var(--soft); }
+    h1 { font: 700 2.6rem/1.1 Georgia, serif; color: var(--navy); }
+    header p { margin-top: .4rem; font-size: 1.1rem; color: var(--soft); }
+    h2 { margin: 2rem 0 .7rem; padding-bottom: .2rem; border-bottom: 1px solid var(--line); font: 700 1.15rem Georgia, serif; color: var(--navy); }
+    aside h2 { border-color: #ffffff40; color: #fff; }
+    h3 { font-size: 1rem; }
+    article + article { margin-top: 1.2rem; }
+    .meta { display: flex; justify-content: space-between; gap: 1rem; color: var(--soft); }
+    .meta span { white-space: nowrap; }
+    ul { list-style: none; }
+    article ul { margin-top: .3rem; padding-left: 1.1rem; list-style: disc; }
+    article > p:not(.meta) { margin-top: .3rem; }
+    .project { margin-top: .7rem; font-weight: 600; }
+    .tech { margin-top: .2rem; font-size: .9rem; color: var(--soft); }
+    .tags { display: flex; flex-wrap: wrap; gap: .4rem; }
+    .tags li { padding: 0 .6rem; border: 1px solid #ffffff60; border-radius: 3px; font-size: .9rem; }
+    small { float: right; font-size: .85rem; opacity: .7; }
+    a { color: inherit; text-decoration: none; }
+
+    @media (max-width: 720px) {
+      body { grid-template-columns: 1fr; margin: 0; }
+      #lang { color: #fff; }
+      img { width: 10rem; }
+      main { padding: 2rem; }
+    }
+    @media print {
+      @page { margin: 0; }
+      body { margin: 0; print-color-adjust: exact; }
+      #lang, aside .visits { display: none; }
+    }
+  </style>
+</head>
+
+<script>
+  fetch("https://qmvbtw7ww7.execute-api.eu-south-2.amazonaws.com/visits", {method: "POST"})
+  .then(r => r.json())
+  .then(d => document.getElementById("visits").textContent = d.visits)
+</script>
+
+<body>
+  <input type="checkbox" id="lang" aria-label="Cambiar idioma">
+
+  <aside>
+    <img src="photo.jpg" alt="Isaac Costantino">
+
+    <section>
+      <h2 lang="en">Contact</h2>
+      <h2 lang="es">Contacto</h2>
+      <ul>
+        <li><a href="tel:+34692138520">+34 692 138 520</a></li>
+        <li><a href="mailto:isaac@costantino.es">isaac@costantino.es</a></li>
+        <li><a href="https://github.com/costantin0isaac">GitHub</a></li>
+        </br>
+        <li>Barcelona</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2 lang="en">Skills</h2>
+      <h2 lang="es">Conocimientos</h2>
+      <ul class="tags">
+        <li>Linux cli</li>
+        <li>Proxmox</li>
+        <li>Docker</li>
+        <li>Switching</li>
+        <li>Git</li>
+        <li>AWS</li>
+        <li>SQL</li>
+        <li>Terraform</li>
+        <li>Ansible</li>
+        <li>Python</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2 lang="en">Languages</h2>
+      <h2 lang="es">Idiomas</h2>
+      <ul>
+        <li lang="en">Spanish <small>Native</small></li>
+        <li lang="es">Castellano <small>Nativo</small></li>
+        <li lang="en">Catalan <small>Native</small></li>
+        <li lang="es">Catalán <small>Nativo</small></li>
+        <li lang="en">English <small>C1</small></li>
+        <li lang="es">Inglés <small>C1</small></li>
+        <li lang="en">Italian <small>B2</small></li>
+        <li lang="es">Italiano <small>B2</small></li>
+      </ul>
+    </section>
+
+    <section>
+      <h2 lang="en">Certifications</h2>
+      <h2 lang="es">Certificaciones</h2>
+      <article>
+        <h3>AWS Certified Cloud Practitioner</h3>
+        <p class="meta">Amazon Web Services <span>2026</span></p>
+      </article>
+      <article>
+        <h3>Barracuda Email Protection Foundation</h3>
+        <p class="meta">Barracuda <span>2025</span></p>
+      </article>
+    </section>
+    <p class="visits">
+      <span lang="en">This CV has been viewed </span>
+      <span lang="es">Este CV se ha visto </span>
+      <span id="visits"></span>
+      <span lang="en">times.</span>
+      <span lang="es">veces.</span>
+    </p>
+  </aside>
+
+  <main>
+    <header>
+      <h1>Isaac Costantino</h1>
+      <p lang="en">Systems Administrator</p>
+      <p lang="es">Técnico de Sistemas</p>
+    </header>
+
+    <section>
+      <h2 lang="en">About me</h2>
+      <h2 lang="es">Sobre mí</h2>
+      <p lang="en">Passionate about Linux, scripting and virtualization, in my spare time I run a Proxmox-based homelab with Docker services, GitLab CI/CD deployments, Prometheus and Grafana observability, and automated backups with Proxmox Backup Server. I recently earned the AWS Certified Cloud Practitioner certification and am seeking a junior DevOps / Cloud role.</p>
+      <p lang="es">Apasionado de Linux, el scripting y la virtualización, en mi tiempo libre mantengo un homelab propio sobre Proxmox con servicios en Docker, despliegues mediante GitLab CI/CD, observabilidad con Prometheus y Grafana y backups automatizados con Proxmox Backup Server. Recientemente he obtenido la certificación AWS Certified Cloud Practitioner y busco un puesto junior de DevOps / Cloud.</p>
+    </section>
+
+    <section>
+      <h2 lang="en">Experience</h2>
+      <h2 lang="es">Experiencia</h2>
+      <article>
+        <h3 lang="en">Systems Technician</h3>
+        <h3 lang="es">Técnico de sistemas</h3>
+        <p class="meta">Indigo, El Prat de Llobregat <span>2024 - 2025</span></p>
+        <ul>
+          <li lang="en">Support and 24/7 on-call; data center monitoring with Zabbix and Grafana.</li>
+          <li lang="es">Soporte y guardias on-call 24/7; monitorización de CPDs con Zabbix y Grafana.</li>
+          <li lang="en">Backups with Veeam, MSP360 and Wasabi.</li>
+          <li lang="es">Backups con Veeam, MSP360 y Wasabi.</li>
+          <li lang="en">WatchGuard and Fortinet firewalls; switching (VLANs, trunking).</li>
+          <li lang="es">Firewalls WatchGuard y Fortinet; switching (VLANs, trunking).</li>
+          <li lang="en">VMware vSphere, Active Directory and SharePoint.</li>
+          <li lang="es">VMware vSphere, Active Directory y SharePoint.</li>
+        </ul>
+      </article>
+      <article>
+        <h3 lang="en">Developer</h3>
+        <h3 lang="es">Desarrollador</h3>
+        <p class="meta">Indigo, El Prat de Llobregat <span>2023 - 2024</span></p>
+        <p lang="en">Internal and client projects. Highlights:</p>
+        <p lang="es">Desarrollo de proyectos internos y para clientes. Destacados:</p>
+
+        <p class="project" lang="en">Web platform for managing Asterisk phone systems for a Catalan public health body</p>
+        <p class="project" lang="es">Plataforma web de gestión de centralitas telefónicas (Asterisk) para un organismo público de salud de Cataluña</p>
+        <ul>
+          <li lang="en">Full-stack development of the whole application.</li>
+          <li lang="es">Desarrollo completo de la aplicación, de backend a frontend.</li>
+          <li lang="en">Call logging and history, click-to-call and a survey statistics dashboard.</li>
+          <li lang="es">Registro e histórico de llamadas, click-to-call y panel de estadísticas de encuestas.</li>
+        </ul>
+        <p class="tech">PHP · JavaScript · MariaDB · Asterisk / Issabel</p>
+
+        <p class="project" lang="en">Android emergency alert app (panic button) for a private hospital</p>
+        <p class="project" lang="es">App Android de alertas de emergencia (botón del pánico) para un centro hospitalario privado</p>
+        <ul>
+          <li lang="en">Contributed to the Android app development.</li>
+          <li lang="es">Participación en el desarrollo de la app Android.</li>
+          <li lang="en">Room-level location via Bluetooth (BLE) beacons and instant alerts to the rest of the team.</li>
+          <li lang="es">Localización por habitación con balizas BLE y aviso inmediato al resto del equipo.</li>
+        </ul>
+        <p class="tech">Java · Android SDK · Asterisk / Issabel · Bluetooth LE</p>
+      </article>
+      <article>
+        <h3 lang="en">Back-end Developer</h3>
+        <h3 lang="es">Desarrollador back-end</h3>
+        <p class="meta" lang="en">Freelance, Barcelona <span>2021 - 2024</span></p>
+        <p class="meta" lang="es">Autónomo, Barcelona <span>2021 - 2024</span></p>
+        <p lang="en">Custom web applications for small businesses and private clients, end to end: requirements, development, deployment and maintenance.</p>
+        <p lang="es">Aplicaciones web a medida para pequeñas empresas y particulares, trato directo con el cliente: requisitos, desarrollo, despliegue y mantenimiento.</p>
+        <ul>
+          <li lang="en">Backend with Python, PHP and Node.js; MariaDB / SQL databases and third-party APIs.</li>
+          <li lang="es">Backend con Python, PHP y Node.js; bases de datos MariaDB / SQL y APIs de terceros.</li>
+          <li lang="en">Deployment on Linux servers with Docker.</li>
+          <li lang="es">Despliegue en servidores Linux con Docker.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section>
+      <h2 lang="en">Education</h2>
+      <h2 lang="es">Formación</h2>
+      <article>
+        <h3 lang="en">Higher Vocational Diploma in Cross-Platform Application Development (DAM)</h3>
+        <h3 lang="es">Técnico Superior en Desarrollo de Aplicaciones Multiplataforma (DAM)</h3>
+        <p class="meta">C.E. Monlau <span>2020 - 2022</span></p>
+      </article>
+      <article>
+        <h3 lang="en">Intermediate Vocational Diploma in Microcomputer Systems and Networks (SMR)</h3>
+        <h3 lang="es">Técnico en Sistemas Microinformáticos y Redes (SMR)</h3>
+        <p class="meta">C.E. Stucom <span>2017 - 2019</span></p>
+      </article>
+    </section>
+  </main>
+
+</body>
+</html>

@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   deploy:
-    runs-one: ubuntu-latest
+    runs-on: ubuntu-latest
     permissions:
       id-token: write
       contents: read

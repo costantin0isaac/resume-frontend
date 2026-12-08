@@ -4,9 +4,9 @@ on:
   push:
     branches: [main]
     paths-ignore:
-    - "README.md"
-    - "LICENSE"
-    - ".gitignore"
+      - "README.md"
+      - "LICENSE"
+      - ".gitignore"
 
 concurrency:
   group: deploy-frontend
@@ -19,13 +19,13 @@ jobs:
       id-token: write
       contents: read
     steps:
-     - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-     - uses: aws-actions/configure-aws-credentials@v4
-       with:
-        role-to-assume: ${{ vars.AWS_ROLE_ARN }}
-        aws-region: eu-south-2
-      
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: eu-south-2
+
       - name: Sync site to S3
         run: >
           aws s3 sync . s3://${{ vars.S3_BUCKET }} --delete
